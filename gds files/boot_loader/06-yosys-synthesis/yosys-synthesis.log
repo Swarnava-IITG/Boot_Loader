@@ -1,0 +1,1802 @@
+
+ /----------------------------------------------------------------------------\
+ |  yosys -- Yosys Open SYnthesis Suite                                       |
+ |  Copyright (C) 2012 - 2026  Claire Xenia Wolf <claire@yosyshq.com>         |
+ |  Distributed under an ISC-like license, type "license" to see terms        |
+ \----------------------------------------------------------------------------/
+ Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)
+
+1. Executing Liberty frontend: /home/lanex/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.ref/sky130_fd_sc_hd/lib/sky130_fd_sc_hd__tt_025C_1v80.lib
+Imported 428 cell types from liberty file.
+[INFO] Using SDC file '/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/runs/glui-20261129-145839/06-yosys-synthesis/synthesis.abc.sdc' for ABC…wtaf
+
+2. Executing Verilog-2005 frontend: /mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v
+Parsing SystemVerilog input from `/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v' to AST representation.
+Storing AST representation for module `$abstract\boot_loader'.
+Successfully finished Verilog frontend.
+
+3. Executing Verilog-2005 frontend: /mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v
+Parsing SystemVerilog input from `/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v' to AST representation.
+Storing AST representation for module `$abstract\uart_rx'.
+Successfully finished Verilog frontend.
+
+4. Executing HIERARCHY pass (managing design hierarchy).
+
+5. Executing AST frontend in derive mode using pre-parsed AST for module `\boot_loader'.
+Generating RTLIL representation for module `\boot_loader'.
+
+5.1. Analyzing design hierarchy..
+Top module:  \boot_loader
+
+5.2. Executing AST frontend in derive mode using pre-parsed AST for module `\uart_rx'.
+Generating RTLIL representation for module `\uart_rx'.
+
+5.3. Analyzing design hierarchy..
+Top module:  \boot_loader
+Used module:     \uart_rx
+
+5.4. Analyzing design hierarchy..
+Top module:  \boot_loader
+Used module:     \uart_rx
+Removing unused module `$abstract\uart_rx'.
+Removing unused module `$abstract\boot_loader'.
+Removed 2 unused modules.
+Renaming module boot_loader to boot_loader.
+
+6. Executing ATTRMAP pass (move or copy attributes).
+
+7. Executing TRIBUF pass.
+
+8. Executing HIERARCHY pass (managing design hierarchy).
+
+8.1. Analyzing design hierarchy..
+Top module:  \boot_loader
+Used module:     \uart_rx
+
+8.2. Analyzing design hierarchy..
+Top module:  \boot_loader
+Used module:     \uart_rx
+Removed 0 unused modules.
+
+9. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Cleaned up 0 empty switches.
+
+10. Executing PROC_RMDEAD pass (remove dead branches from decision trees).
+Marked 11 switch rules as full_case in process $proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:156$30 in module boot_loader.
+Marked 7 switch rules as full_case in process $proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11 in module boot_loader.
+Marked 1 switch rules as full_case in process $proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:51$6 in module boot_loader.
+Marked 1 switch rules as full_case in process $proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:46$5 in module boot_loader.
+Marked 1 switch rules as full_case in process $proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:34$4 in module boot_loader.
+Removed 1 dead cases from process $proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51 in module uart_rx.
+Marked 8 switch rules as full_case in process $proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51 in module uart_rx.
+Removed a total of 1 dead cases.
+
+11. Executing PROC_PRUNE pass (remove redundant assignments in processes).
+Removed 10 redundant assignments.
+Promoted 1 assignment to connection.
+
+12. Executing PROC_INIT pass (extract init attributes).
+
+13. Executing PROC_ARST pass (detect async resets in processes).
+
+14. Executing PROC_ROM pass (convert switches to ROMs).
+Converted 0 switches.
+<suppressed ~36 debug messages>
+
+15. Executing PROC_MUX pass (convert decision trees to multiplexers).
+Creating decoders for process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:156$30'.
+     1/11: $11\ns[2:0]
+     2/11: $10\ns[2:0]
+     3/11: $9\ns[2:0]
+     4/11: $8\ns[2:0]
+     5/11: $7\ns[2:0]
+     6/11: $6\ns[2:0]
+     7/11: $5\ns[2:0]
+     8/11: $4\ns[2:0]
+     9/11: $3\ns[2:0]
+    10/11: $2\ns[2:0]
+    11/11: $1\ns[2:0]
+Creating decoders for process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+     1/14: $0\word[31:0] [31:24]
+     2/14: $0\word[31:0] [15:8]
+     3/14: $0\word[31:0] [7:0]
+     4/14: $0\N[15:0] [15:8]
+     5/14: $0\word[31:0] [23:16]
+     6/14: $0\csum[7:0]
+     7/14: $0\N[15:0] [7:0]
+     8/14: $0\byte_count[1:0]
+     9/14: $0\count[15:0]
+    10/14: $0\error[0:0]
+    11/14: $0\done[0:0]
+    12/14: $0\imem_wdata[31:0]
+    13/14: $0\imem_waddr[11:0]
+    14/14: $0\imem_we[0:0]
+Creating decoders for process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:51$6'.
+     1/1: $0\gap_count[25:0]
+Creating decoders for process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:46$5'.
+     1/1: $0\state[2:0]
+Creating decoders for process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:34$4'.
+     1/2: $0\s2[0:0]
+     2/2: $0\s1[0:0]
+Creating decoders for process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+     1/10: $0\frame_err[0:0]
+     2/10: $0\valid[0:0]
+     3/10: $0\rx_prev[0:0]
+     4/10: $0\rx_s2[0:0]
+     5/10: $0\rx_s1[0:0]
+     6/10: $0\shreg[7:0]
+     7/10: $0\bit_idx[2:0]
+     8/10: $0\cnt[15:0]
+     9/10: $0\data[7:0]
+    10/10: $0\state[1:0]
+
+16. Executing PROC_DLATCH pass (convert process syncs to latches).
+No latch inferred for signal `\boot_loader.\ns' from process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:156$30'.
+
+17. Executing PROC_DFF pass (convert process syncs to FFs).
+Creating register for signal `\boot_loader.\N' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+  created $dff cell `$procdff$610' with positive edge clock.
+Creating register for signal `\boot_loader.\imem_we' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+  created $dff cell `$procdff$611' with positive edge clock.
+Creating register for signal `\boot_loader.\imem_waddr' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+  created $dff cell `$procdff$612' with positive edge clock.
+Creating register for signal `\boot_loader.\imem_wdata' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+  created $dff cell `$procdff$613' with positive edge clock.
+Creating register for signal `\boot_loader.\done' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+  created $dff cell `$procdff$614' with positive edge clock.
+Creating register for signal `\boot_loader.\error' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+  created $dff cell `$procdff$615' with positive edge clock.
+Creating register for signal `\boot_loader.\count' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+  created $dff cell `$procdff$616' with positive edge clock.
+Creating register for signal `\boot_loader.\byte_count' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+  created $dff cell `$procdff$617' with positive edge clock.
+Creating register for signal `\boot_loader.\word' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+  created $dff cell `$procdff$618' with positive edge clock.
+Creating register for signal `\boot_loader.\csum' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+  created $dff cell `$procdff$619' with positive edge clock.
+Creating register for signal `\boot_loader.\gap_count' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:51$6'.
+  created $dff cell `$procdff$620' with positive edge clock.
+Creating register for signal `\boot_loader.\state' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:46$5'.
+  created $dff cell `$procdff$621' with positive edge clock.
+Creating register for signal `\boot_loader.\s1' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:34$4'.
+  created $dff cell `$procdff$622' with positive edge clock.
+Creating register for signal `\boot_loader.\s2' using process `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:34$4'.
+  created $dff cell `$procdff$623' with positive edge clock.
+Creating register for signal `\uart_rx.\state' using process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+  created $dff cell `$procdff$624' with positive edge clock.
+Creating register for signal `\uart_rx.\data' using process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+  created $dff cell `$procdff$625' with positive edge clock.
+Creating register for signal `\uart_rx.\valid' using process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+  created $dff cell `$procdff$626' with positive edge clock.
+Creating register for signal `\uart_rx.\frame_err' using process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+  created $dff cell `$procdff$627' with positive edge clock.
+Creating register for signal `\uart_rx.\rx_s1' using process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+  created $dff cell `$procdff$628' with positive edge clock.
+Creating register for signal `\uart_rx.\rx_s2' using process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+  created $dff cell `$procdff$629' with positive edge clock.
+Creating register for signal `\uart_rx.\rx_prev' using process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+  created $dff cell `$procdff$630' with positive edge clock.
+Creating register for signal `\uart_rx.\cnt' using process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+  created $dff cell `$procdff$631' with positive edge clock.
+Creating register for signal `\uart_rx.\bit_idx' using process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+  created $dff cell `$procdff$632' with positive edge clock.
+Creating register for signal `\uart_rx.\shreg' using process `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+  created $dff cell `$procdff$633' with positive edge clock.
+
+18. Executing PROC_MEMWR pass (convert process memory writes to cells).
+
+19. Executing PROC_CLEAN pass (remove empty switches from decision trees).
+Found and cleaned up 11 empty switches in `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:156$30'.
+Removing empty process `boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:156$30'.
+Found and cleaned up 13 empty switches in `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+Removing empty process `boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:56$11'.
+Found and cleaned up 1 empty switch in `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:51$6'.
+Removing empty process `boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:51$6'.
+Found and cleaned up 1 empty switch in `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:46$5'.
+Removing empty process `boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:46$5'.
+Found and cleaned up 1 empty switch in `\boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:34$4'.
+Removing empty process `boot_loader.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:34$4'.
+Found and cleaned up 9 empty switches in `\uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+Removing empty process `uart_rx.$proc$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:29$51'.
+Cleaned up 36 empty switches.
+
+20. Executing CHECK pass (checking for obvious problems).
+Checking module boot_loader...
+Checking module uart_rx...
+Found and reported 0 problems.
+
+21. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+<suppressed ~25 debug messages>
+Optimizing module uart_rx.
+<suppressed ~8 debug messages>
+
+22. Executing FLATTEN pass (flatten design).
+Deleting now unused module uart_rx.
+<suppressed ~1 debug messages>
+
+23. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+<suppressed ~5 debug messages>
+
+24. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 2 unused cells and 171 unused wires.
+<suppressed ~3 debug messages>
+
+25. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+26. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 335 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 234 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 231 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+<suppressed ~312 debug messages>
+Removed a total of 104 cells.
+
+27. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+    dead port 2/2 on $mux $procmux$105.
+    dead port 1/2 on $mux $procmux$108.
+    dead port 2/2 on $mux $procmux$117.
+    dead port 1/2 on $mux $procmux$120.
+    dead port 1/2 on $mux $procmux$132.
+    dead port 2/2 on $mux $procmux$134.
+    dead port 2/2 on $mux $procmux$136.
+    dead port 1/2 on $mux $procmux$139.
+    dead port 2/2 on $mux $procmux$150.
+    dead port 2/2 on $mux $procmux$152.
+    dead port 1/2 on $mux $procmux$155.
+    dead port 2/2 on $mux $procmux$165.
+    dead port 1/2 on $mux $procmux$168.
+    dead port 2/2 on $mux $procmux$179.
+    dead port 1/2 on $mux $procmux$182.
+    dead port 1/2 on $mux $procmux$193.
+    dead port 2/2 on $mux $procmux$70.
+    dead port 1/2 on $mux $procmux$73.
+    dead port 2/2 on $mux $procmux$80.
+    dead port 1/2 on $mux $procmux$83.
+    dead port 2/2 on $mux $procmux$92.
+    dead port 2/2 on $mux $procmux$94.
+    dead port 1/2 on $mux $procmux$97.
+Removed 23 multiplexer ports.
+<suppressed ~185 debug messages>
+
+28. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+    New ctrl vector for $pmux cell $procmux$199: { $procmux$187_CMP $auto$opt_reduce.cc:137:opt_pmux$636 }
+    New ctrl vector for $pmux cell $procmux$219: { $procmux$187_CMP $auto$opt_reduce.cc:137:opt_pmux$638 }
+    New ctrl vector for $pmux cell $procmux$241: { $procmux$187_CMP $auto$opt_reduce.cc:137:opt_pmux$640 }
+    New ctrl vector for $pmux cell $procmux$264: { $procmux$106_CMP $auto$opt_reduce.cc:137:opt_pmux$642 }
+    New ctrl vector for $pmux cell $procmux$282: { $procmux$187_CMP $auto$opt_reduce.cc:137:opt_pmux$644 }
+    New ctrl vector for $pmux cell $procmux$303: { $procmux$187_CMP $auto$opt_reduce.cc:137:opt_pmux$646 }
+    New ctrl vector for $pmux cell $procmux$321: { $procmux$118_CMP $auto$opt_reduce.cc:137:opt_pmux$648 }
+    New ctrl vector for $pmux cell $procmux$339: { $procmux$187_CMP $auto$opt_reduce.cc:137:opt_pmux$650 }
+    New ctrl vector for $pmux cell $procmux$357: { $procmux$187_CMP $auto$opt_reduce.cc:137:opt_pmux$652 }
+    New ctrl vector for $pmux cell $procmux$381: { $procmux$137_CMP $procmux$106_CMP $auto$opt_reduce.cc:137:opt_pmux$654 $procmux$186_CMP }
+    New ctrl vector for $pmux cell $procmux$409: { $procmux$137_CMP $auto$opt_reduce.cc:137:opt_pmux$656 $procmux$186_CMP }
+    New ctrl vector for $pmux cell $procmux$428: { $procmux$187_CMP $auto$opt_reduce.cc:137:opt_pmux$658 }
+    New ctrl vector for $pmux cell $procmux$447: { $procmux$187_CMP $auto$opt_reduce.cc:137:opt_pmux$660 }
+  Optimizing cells in module \boot_loader.
+Performed a total of 13 changes.
+
+29. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 221 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 213 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+<suppressed ~24 debug messages>
+Removed a total of 8 cells.
+
+30. Executing OPT_DFF pass (perform DFF optimizations).
+
+31. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 0 unused cells and 135 unused wires.
+<suppressed ~1 debug messages>
+
+32. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+33. Rerunning OPT passes. (Maybe there is more to do…)
+
+34. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~162 debug messages>
+
+35. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+Performed a total of 0 changes.
+
+36. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 213 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+37. Executing OPT_DFF pass (perform DFF optimizations).
+
+38. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+
+39. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+40. Executing FSM pass (extract and optimize FSM).
+
+40.1. Executing FSM_DETECT pass (finding FSMs in design).
+Not marking boot_loader.state as FSM state register:
+    Users of register don't seem to benefit from recoding.
+Found FSM state register boot_loader.u_rx.state.
+
+40.2. Executing FSM_EXTRACT pass (extracting FSM from design).
+Extracting FSM `\u_rx.state' from module `\boot_loader'.
+  found $dff cell for state register: $flatten\u_rx.$procdff$624
+  root of input selection tree: $flatten\u_rx.$0\state[1:0]
+  found reset state: 2'00 (guessed from mux tree)
+  found ctrl input: \rst
+  found ctrl input: $flatten\u_rx.$procmux$500_CMP
+  found ctrl input: $flatten\u_rx.$procmux$529_CMP
+  found ctrl input: $flatten\u_rx.$procmux$548_CMP
+  found ctrl input: $flatten\u_rx.$procmux$570_CMP
+  found ctrl input: $flatten\u_rx.$eq$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:62$55_Y
+  found state code: 2'00
+  found ctrl input: $flatten\u_rx.$eq$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:80$61_Y
+  found state code: 2'11
+  found ctrl input: \u_rx.rx_s2
+  found state code: 2'10
+  found ctrl input: $flatten\u_rx.$logic_and$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:54$53_Y
+  found state code: 2'01
+  found ctrl output: $flatten\u_rx.$procmux$570_CMP
+  found ctrl output: $flatten\u_rx.$procmux$548_CMP
+  found ctrl output: $flatten\u_rx.$procmux$529_CMP
+  found ctrl output: $flatten\u_rx.$procmux$500_CMP
+  ctrl inputs: { \u_rx.rx_s2 $flatten\u_rx.$logic_and$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:54$53_Y $flatten\u_rx.$eq$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:62$55_Y $flatten\u_rx.$eq$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:80$61_Y \rst }
+  ctrl outputs: { $flatten\u_rx.$0\state[1:0] $flatten\u_rx.$procmux$500_CMP $flatten\u_rx.$procmux$529_CMP $flatten\u_rx.$procmux$548_CMP $flatten\u_rx.$procmux$570_CMP }
+  transition:       2'00 5'-0--0 ->       2'00 6'000001
+  transition:       2'00 5'-1--0 ->       2'01 6'010001
+  transition:       2'00 5'----1 ->       2'00 6'000001
+  transition:       2'10 5'--0-0 ->       2'10 6'100100
+  transition:       2'10 5'--100 ->       2'10 6'100100
+  transition:       2'10 5'--110 ->       2'11 6'110100
+  transition:       2'10 5'----1 ->       2'00 6'000100
+  transition:       2'01 5'--0-0 ->       2'01 6'010010
+  transition:       2'01 5'0-1-0 ->       2'10 6'100010
+  transition:       2'01 5'1-1-0 ->       2'00 6'000010
+  transition:       2'01 5'----1 ->       2'00 6'000010
+  transition:       2'11 5'--0-0 ->       2'11 6'111000
+  transition:       2'11 5'--1-0 ->       2'00 6'001000
+  transition:       2'11 5'----1 ->       2'00 6'001000
+
+40.3. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_rx.state$661' from module `\boot_loader'.
+
+40.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 13 unused cells and 13 unused wires.
+<suppressed ~14 debug messages>
+
+40.5. Executing FSM_OPT pass (simple optimizations of FSMs).
+Optimizing FSM `$fsm$\u_rx.state$661' from module `\boot_loader'.
+  Removing unused output signal $flatten\u_rx.$0\state[1:0] [0].
+  Removing unused output signal $flatten\u_rx.$0\state[1:0] [1].
+
+40.6. Executing FSM_RECODE pass (re-assigning FSM state encoding).
+Recoding FSM `$fsm$\u_rx.state$661' from module `\boot_loader' using `auto' encoding:
+  mapping auto encoding to `one-hot` for this FSM.
+  00 -> ---1
+  10 -> --1-
+  01 -> -1--
+  11 -> 1---
+
+40.7. Executing FSM_INFO pass (dumping all available information on FSM cells).
+
+FSM `$fsm$\u_rx.state$661' from module `boot_loader':
+-------------------------------------
+
+  Information on FSM $fsm$\u_rx.state$661 (\u_rx.state):
+
+  Number of input signals:    5
+  Number of output signals:   4
+  Number of state bits:       4
+
+  Input signals:
+    0: \rst
+    1: $flatten\u_rx.$eq$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:80$61_Y
+    2: $flatten\u_rx.$eq$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:62$55_Y
+    3: $flatten\u_rx.$logic_and$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:54$53_Y
+    4: \u_rx.rx_s2
+
+  Output signals:
+    0: $flatten\u_rx.$procmux$570_CMP
+    1: $flatten\u_rx.$procmux$548_CMP
+    2: $flatten\u_rx.$procmux$529_CMP
+    3: $flatten\u_rx.$procmux$500_CMP
+
+  State encoding:
+    0:     4'---1  <RESET STATE>
+    1:     4'--1-
+    2:     4'-1--
+    3:     4'1---
+
+  Transition Table (state_in, ctrl_in, state_out, ctrl_out):
+      0:     0 5'-0--0   ->     0 4'0001
+      1:     0 5'----1   ->     0 4'0001
+      2:     0 5'-1--0   ->     2 4'0001
+      3:     1 5'----1   ->     0 4'0100
+      4:     1 5'--100   ->     1 4'0100
+      5:     1 5'--0-0   ->     1 4'0100
+      6:     1 5'--110   ->     3 4'0100
+      7:     2 5'1-1-0   ->     0 4'0010
+      8:     2 5'----1   ->     0 4'0010
+      9:     2 5'0-1-0   ->     1 4'0010
+     10:     2 5'--0-0   ->     2 4'0010
+     11:     3 5'--1-0   ->     0 4'1000
+     12:     3 5'----1   ->     0 4'1000
+     13:     3 5'--0-0   ->     3 4'1000
+
+-------------------------------------
+
+40.8. Executing FSM_MAP pass (mapping FSMs to basic logic).
+Mapping FSM `$fsm$\u_rx.state$661' from module `\boot_loader'.
+
+41. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+<suppressed ~5 debug messages>
+
+42. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 225 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 223 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+<suppressed ~6 debug messages>
+Removed a total of 2 cells.
+
+43. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~153 debug messages>
+
+44. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+Performed a total of 0 changes.
+
+45. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 223 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+46. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $procdff$623 ($dff) from module boot_loader (D = \s1, Q = \s2, rval = 1'0).
+Adding SRST signal on $procdff$622 ($dff) from module boot_loader (D = \boot_sw, Q = \s1, rval = 1'0).
+Adding SRST signal on $procdff$621 ($dff) from module boot_loader (D = $2\ns[2:0], Q = \state, rval = 3'000).
+Adding SRST signal on $procdff$620 ($dff) from module boot_loader (D = $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:53$10_Y, Q = \gap_count, rval = 26'00000000000000000000000000).
+Adding SRST signal on $procdff$619 ($dff) from module boot_loader (D = $procmux$315_Y, Q = \csum, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$723 ($sdff) from module boot_loader (D = $procmux$303_Y, Q = \csum).
+Adding SRST signal on $procdff$618 ($dff) from module boot_loader (D = { $procmux$213_Y $procmux$297_Y $procmux$235_Y $procmux$258_Y }, Q = \word, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$733 ($sdff) from module boot_loader (D = $procmux$199_Y, Q = \word [31:24]).
+Adding EN signal on $auto$ff.cc:337:slice$733 ($sdff) from module boot_loader (D = $procmux$219_Y, Q = \word [15:8]).
+Adding EN signal on $auto$ff.cc:337:slice$733 ($sdff) from module boot_loader (D = $procmux$241_Y, Q = \word [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$733 ($sdff) from module boot_loader (D = $procmux$282_Y, Q = \word [23:16]).
+Adding SRST signal on $procdff$617 ($dff) from module boot_loader (D = $procmux$351_Y, Q = \byte_count, rval = 2'00).
+Adding EN signal on $auto$ff.cc:337:slice$778 ($sdff) from module boot_loader (D = $procmux$339_Y, Q = \byte_count).
+Adding SRST signal on $procdff$616 ($dff) from module boot_loader (D = $procmux$370_Y, Q = \count, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$788 ($sdff) from module boot_loader (D = $procmux$357_Y, Q = \count).
+Adding SRST signal on $procdff$615 ($dff) from module boot_loader (D = $procmux$398_Y, Q = \error, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$798 ($sdff) from module boot_loader (D = $procmux$395_Y, Q = \error).
+Adding SRST signal on $procdff$614 ($dff) from module boot_loader (D = $procmux$422_Y, Q = \done, rval = 1'0).
+Adding EN signal on $auto$ff.cc:337:slice$814 ($sdff) from module boot_loader (D = $procmux$409_Y, Q = \done).
+Adding SRST signal on $procdff$613 ($dff) from module boot_loader (D = $procmux$441_Y, Q = \imem_wdata, rval = 0).
+Adding EN signal on $auto$ff.cc:337:slice$828 ($sdff) from module boot_loader (D = $procmux$428_Y, Q = \imem_wdata).
+Adding SRST signal on $procdff$612 ($dff) from module boot_loader (D = $procmux$460_Y, Q = \imem_waddr, rval = 12'000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$838 ($sdff) from module boot_loader (D = $procmux$447_Y, Q = \imem_waddr).
+Adding SRST signal on $procdff$611 ($dff) from module boot_loader (D = $procmux$468_Y, Q = \imem_we, rval = 1'0).
+Adding SRST signal on $procdff$610 ($dff) from module boot_loader (D = { $procmux$276_Y $procmux$333_Y }, Q = \N, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$855 ($sdff) from module boot_loader (D = $procmux$321_Y, Q = \N [7:0]).
+Adding EN signal on $auto$ff.cc:337:slice$855 ($sdff) from module boot_loader (D = $procmux$264_Y, Q = \N [15:8]).
+Adding SRST signal on $flatten\u_rx.$procdff$633 ($dff) from module boot_loader (D = $flatten\u_rx.$procmux$528_Y, Q = \u_rx.shreg, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$874 ($sdff) from module boot_loader (D = { \u_rx.rx_s2 \u_rx.shreg [7:1] }, Q = \u_rx.shreg).
+Adding SRST signal on $flatten\u_rx.$procdff$632 ($dff) from module boot_loader (D = $flatten\u_rx.$procmux$540_Y, Q = \u_rx.bit_idx, rval = 3'000).
+Adding EN signal on $auto$ff.cc:337:slice$878 ($sdff) from module boot_loader (D = $flatten\u_rx.$procmux$540_Y, Q = \u_rx.bit_idx).
+Adding SRST signal on $flatten\u_rx.$procdff$631 ($dff) from module boot_loader (D = $flatten\u_rx.$procmux$555_Y, Q = \u_rx.cnt, rval = 16'0000000000000000).
+Adding EN signal on $auto$ff.cc:337:slice$892 ($sdff) from module boot_loader (D = $flatten\u_rx.$procmux$555_Y, Q = \u_rx.cnt).
+Adding SRST signal on $flatten\u_rx.$procdff$630 ($dff) from module boot_loader (D = \u_rx.rx_s2, Q = \u_rx.rx_prev, rval = 1'1).
+Adding SRST signal on $flatten\u_rx.$procdff$629 ($dff) from module boot_loader (D = \u_rx.rx_s1, Q = \u_rx.rx_s2, rval = 1'1).
+Adding SRST signal on $flatten\u_rx.$procdff$628 ($dff) from module boot_loader (D = \rx, Q = \u_rx.rx_s1, rval = 1'1).
+Adding SRST signal on $flatten\u_rx.$procdff$627 ($dff) from module boot_loader (D = $flatten\u_rx.$procmux$495_Y, Q = \u_rx.frame_err, rval = 1'0).
+Adding SRST signal on $flatten\u_rx.$procdff$626 ($dff) from module boot_loader (D = $flatten\u_rx.$procmux$506_Y, Q = \u_rx.valid, rval = 1'0).
+Adding SRST signal on $flatten\u_rx.$procdff$625 ($dff) from module boot_loader (D = $flatten\u_rx.$procmux$580_Y, Q = \u_rx.data, rval = 8'00000000).
+Adding EN signal on $auto$ff.cc:337:slice$921 ($sdff) from module boot_loader (D = \u_rx.shreg, Q = \u_rx.data).
+
+47. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 74 unused cells and 79 unused wires.
+<suppressed ~76 debug messages>
+
+48. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+<suppressed ~13 debug messages>
+
+49. Rerunning OPT passes. (Maybe there is more to do…)
+
+50. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~76 debug messages>
+
+51. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+Performed a total of 0 changes.
+
+52. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 237 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 210 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 206 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+<suppressed ~93 debug messages>
+Removed a total of 31 cells.
+
+53. Executing OPT_DFF pass (perform DFF optimizations).
+
+54. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 0 unused cells and 31 unused wires.
+<suppressed ~1 debug messages>
+
+55. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+56. Rerunning OPT passes. (Maybe there is more to do…)
+
+57. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+58. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+Performed a total of 0 changes.
+
+59. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 206 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+60. Executing OPT_DFF pass (perform DFF optimizations).
+
+61. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+
+62. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+63. Executing WREDUCE pass (reducing word size of cells).
+Removed top 1 bits (of 2) from port B of cell boot_loader.$auto$opt_dff.cc:235:make_patterns_logic$869 ($ne).
+Removed top 1 bits (of 2) from port B of cell boot_loader.$auto$opt_dff.cc:235:make_patterns_logic$860 ($ne).
+Removed top 1 bits (of 2) from port B of cell boot_loader.$auto$opt_dff.cc:235:make_patterns_logic$823 ($ne).
+Removed top 1 bits (of 3) from port B of cell boot_loader.$auto$opt_dff.cc:235:make_patterns_logic$811 ($ne).
+Removed top 1 bits (of 3) from port B of cell boot_loader.$auto$opt_dff.cc:235:make_patterns_logic$809 ($ne).
+Removed top 1 bits (of 2) from port B of cell boot_loader.$auto$opt_dff.cc:235:make_patterns_logic$801 ($ne).
+Removed top 1 bits (of 2) from port B of cell boot_loader.$auto$opt_dff.cc:235:make_patterns_logic$771 ($ne).
+Removed top 1 bits (of 2) from port B of cell boot_loader.$auto$opt_dff.cc:235:make_patterns_logic$760 ($ne).
+Removed top 1 bits (of 2) from port B of cell boot_loader.$auto$opt_dff.cc:235:make_patterns_logic$749 ($ne).
+Removed top 1 bits (of 2) from port B of cell boot_loader.$auto$opt_dff.cc:235:make_patterns_logic$728 ($ne).
+Removed top 1 bits (of 3) from port B of cell boot_loader.$auto$fsm_map.cc:77:implement_pattern_cache$695 ($eq).
+Removed top 2 bits (of 3) from port B of cell boot_loader.$ne$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:32$2 ($ne).
+Removed top 25 bits (of 26) from port B of cell boot_loader.$add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:53$10 ($add).
+Removed top 2 bits (of 3) from port B of cell boot_loader.$gt$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:70$14 ($gt).
+Removed top 3 bits (of 16) from port B of cell boot_loader.$gt$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:104$22 ($gt).
+Removed top 1 bits (of 2) from port B of cell boot_loader.$add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:118$25 ($add).
+Removed top 15 bits (of 16) from port B of cell boot_loader.$add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:125$28 ($add).
+Removed top 1 bits (of 8) from port B of cell boot_loader.$eq$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:165$37 ($eq).
+Removed top 15 bits (of 16) from port B of cell boot_loader.$sub$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:192$46 ($sub).
+Removed top 2 bits (of 3) from mux cell boot_loader.$procmux$78 ($mux).
+Removed top 1 bits (of 3) from port B of cell boot_loader.$procmux$106_CMP0 ($eq).
+Removed top 2 bits (of 3) from mux cell boot_loader.$procmux$115 ($mux).
+Removed top 1 bits (of 3) from port B of cell boot_loader.$procmux$118_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell boot_loader.$procmux$129 ($mux).
+Removed top 2 bits (of 3) from port B of cell boot_loader.$procmux$137_CMP0 ($eq).
+Removed top 1 bits (of 3) from mux cell boot_loader.$procmux$148 ($mux).
+Removed top 1 bits (of 3) from mux cell boot_loader.$procmux$163 ($mux).
+Removed top 2 bits (of 3) from mux cell boot_loader.$procmux$177 ($mux).
+Removed top 1 bits (of 2) from port B of cell boot_loader.$procmux$224_CMP0 ($eq).
+Removed top 15 bits (of 16) from port B of cell boot_loader.$flatten\u_rx.$sub$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:101$65 ($sub).
+Removed top 2 bits (of 3) from port B of cell boot_loader.$flatten\u_rx.$add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:83$62 ($add).
+Removed top 2 bits (of 3) from wire boot_loader.$10\ns[2:0].
+Removed top 2 bits (of 3) from wire boot_loader.$3\ns[2:0].
+Removed top 1 bits (of 3) from wire boot_loader.$4\ns[2:0].
+Removed top 1 bits (of 3) from wire boot_loader.$5\ns[2:0].
+Removed top 1 bits (of 3) from wire boot_loader.$6\ns[2:0].
+Removed top 2 bits (of 3) from wire boot_loader.$7\ns[2:0].
+Removed top 8 bits (of 32) from wire boot_loader.word.
+
+64. Executing PEEPOPT pass (run peephole optimizers).
+
+65. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 0 unused cells and 7 unused wires.
+<suppressed ~1 debug messages>
+
+66. Executing ALUMACC pass (create $alu and $macc cells).
+Extracting $alu and $macc cells in module boot_loader:
+  creating $macc model for $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:117$24 ($add).
+  creating $macc model for $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:118$25 ($add).
+  creating $macc model for $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:125$28 ($add).
+  creating $macc model for $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:53$10 ($add).
+  creating $macc model for $flatten\u_rx.$add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:83$62 ($add).
+  creating $macc model for $flatten\u_rx.$sub$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:101$65 ($sub).
+  creating $macc model for $sub$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:192$46 ($sub).
+  creating $alu model for $macc $sub$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:192$46.
+  creating $alu model for $macc $flatten\u_rx.$sub$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:101$65.
+  creating $alu model for $macc $flatten\u_rx.$add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:83$62.
+  creating $alu model for $macc $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:53$10.
+  creating $alu model for $macc $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:125$28.
+  creating $alu model for $macc $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:118$25.
+  creating $alu model for $macc $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:117$24.
+  creating $alu model for $ge$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:159$32 ($ge): new $alu
+  creating $alu model for $gt$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:104$22 ($gt): new $alu
+  creating $alu model for $gt$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:70$14 ($gt): new $alu
+  creating $alu model for $ne$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:32$2 ($ne): merged with $gt$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:70$14.
+  creating $alu model for $procmux$137_CMP0 ($eq): merged with $gt$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:70$14.
+  creating $alu cell for $gt$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:70$14, $ne$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:32$2, $procmux$137_CMP0: $auto$alumacc.cc:512:replace_alu$935
+  creating $alu cell for $gt$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:104$22: $auto$alumacc.cc:512:replace_alu$948
+  creating $alu cell for $ge$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:159$32: $auto$alumacc.cc:512:replace_alu$959
+  creating $alu cell for $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:117$24: $auto$alumacc.cc:512:replace_alu$972
+  creating $alu cell for $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:118$25: $auto$alumacc.cc:512:replace_alu$975
+  creating $alu cell for $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:125$28: $auto$alumacc.cc:512:replace_alu$978
+  creating $alu cell for $add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:53$10: $auto$alumacc.cc:512:replace_alu$981
+  creating $alu cell for $flatten\u_rx.$add$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:83$62: $auto$alumacc.cc:512:replace_alu$984
+  creating $alu cell for $flatten\u_rx.$sub$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/uart_rx.v:101$65: $auto$alumacc.cc:512:replace_alu$987
+  creating $alu cell for $sub$/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/src/boot_loader.v:192$46: $auto$alumacc.cc:512:replace_alu$990
+  created 10 $alu and 0 $macc cells.
+
+67. Executing SHARE pass (SAT-based resource sharing).
+
+68. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+69. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 218 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+70. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+71. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+Performed a total of 0 changes.
+
+72. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 218 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+73. Executing OPT_DFF pass (perform DFF optimizations).
+
+74. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 0 unused cells and 5 unused wires.
+<suppressed ~1 debug messages>
+
+75. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+76. Rerunning OPT passes. (Maybe there is more to do…)
+
+77. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~80 debug messages>
+
+78. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+Performed a total of 0 changes.
+
+79. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 218 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+80. Executing OPT_DFF pass (perform DFF optimizations).
+
+81. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+
+82. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+83. Executing MEMORY pass.
+
+83.1. Executing OPT_MEM pass (optimize memories).
+Performed a total of 0 transformations.
+
+83.2. Executing OPT_MEM_PRIORITY pass (removing unnecessary memory write priority relations).
+Performed a total of 0 transformations.
+
+83.3. Executing OPT_MEM_FEEDBACK pass (finding memory read-to-write feedback paths).
+
+83.4. Executing MEMORY_BMUX2ROM pass (converting muxes to ROMs).
+
+83.5. Executing MEMORY_DFF pass (merging $dff cells to $memrd).
+
+83.6. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+
+83.7. Executing MEMORY_SHARE pass (consolidating $memrd/$memwr cells).
+
+83.8. Executing OPT_MEM_WIDEN pass (optimize memories where all ports are wide).
+Performed a total of 0 transformations.
+
+83.9. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+
+83.10. Executing MEMORY_COLLECT pass (generating $mem cells).
+
+84. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+
+85. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+<suppressed ~49 debug messages>
+
+86. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 224 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 221 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+<suppressed ~9 debug messages>
+Removed a total of 3 cells.
+
+87. Executing OPT_DFF pass (perform DFF optimizations).
+
+88. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 0 unused cells and 71 unused wires.
+<suppressed ~1 debug messages>
+
+89. Executing MEMORY_MAP pass (converting memories to logic and flip-flops).
+
+90. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+91. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 221 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+92. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~34 debug messages>
+
+93. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+    New ctrl vector for $pmux cell $flatten\u_rx.$procmux$555: { $auto$opt_reduce.cc:137:opt_pmux$1068 \u_rx.state [3] }
+    Consolidated identical input bits for $mux cell $procmux$129:
+      Old ports: A=2'00, B=2'10, Y=$6\ns[2:0]
+      New ports: A=1'0, B=1'1, Y=$6\ns[2:0] [1]
+      New connections: $6\ns[2:0] [0] = 1'0
+    New ctrl vector for $pmux cell $procmux$381: $auto$opt_reduce.cc:137:opt_pmux$1070
+    New ctrl vector for $pmux cell $procmux$409: $procmux$186_CMP
+    Consolidated identical input bits for $mux cell $procmux$68:
+      Old ports: A=3'101, B=3'000, Y=$11\ns[2:0]
+      New ports: A=1'1, B=1'0, Y=$11\ns[2:0] [0]
+      New connections: $11\ns[2:0] [2:1] = { $11\ns[2:0] [0] 1'0 }
+    Consolidated identical input bits for $mux cell $procmux$90:
+      Old ports: A=3'100, B=3'000, Y=$9\ns[2:0]
+      New ports: A=1'1, B=1'0, Y=$9\ns[2:0] [2]
+      New connections: $9\ns[2:0] [1:0] = 2'00
+  Optimizing cells in module \boot_loader.
+    Consolidated identical input bits for $mux cell $procmux$103:
+      Old ports: A=3'011, B=$9\ns[2:0], Y=$8\ns[2:0]
+      New ports: A=2'01, B={ $9\ns[2:0] [2] 1'0 }, Y={ $8\ns[2:0] [2] $8\ns[2:0] [0] }
+      New connections: $8\ns[2:0] [1] = $8\ns[2:0] [0]
+  Optimizing cells in module \boot_loader.
+Performed a total of 7 changes.
+
+94. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 223 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+95. Executing OPT_SHARE pass.
+
+96. Executing OPT_DFF pass (perform DFF optimizations).
+
+97. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+
+98. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+<suppressed ~5 debug messages>
+
+99. Rerunning OPT passes. (Maybe there is more to do…)
+
+100. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+101. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+Performed a total of 0 changes.
+
+102. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 220 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+103. Executing OPT_SHARE pass.
+
+104. Executing OPT_DFF pass (perform DFF optimizations).
+
+105. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 0 unused cells and 3 unused wires.
+<suppressed ~1 debug messages>
+
+106. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+107. Rerunning OPT passes. (Maybe there is more to do…)
+
+108. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  Evaluating internal representation of mux trees.
+  Analyzing evaluation results.
+Removed 0 multiplexer ports.
+<suppressed ~26 debug messages>
+
+109. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+Performed a total of 0 changes.
+
+110. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 220 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+111. Executing OPT_SHARE pass.
+
+112. Executing OPT_DFF pass (perform DFF optimizations).
+
+113. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+
+114. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+115. Executing TECHMAP pass (map to technology primitives).
+
+115.1. Executing Verilog-2005 frontend: /nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/techmap.v
+Parsing Verilog input from `/nix/store/f1q0w7rd0a4ny4hqvfxlhs4cmariidcy-yosys-0.62/bin/../share/yosys/techmap.v' to AST representation.
+Generating RTLIL representation for module `\_90_simplemap_bool_ops'.
+Generating RTLIL representation for module `\_90_simplemap_reduce_ops'.
+Generating RTLIL representation for module `\_90_simplemap_logic_ops'.
+Generating RTLIL representation for module `\_90_simplemap_compare_ops'.
+Generating RTLIL representation for module `\_90_simplemap_various'.
+Generating RTLIL representation for module `\_90_simplemap_registers'.
+Generating RTLIL representation for module `\_90_shift_ops_shr_shl_sshl_sshr'.
+Generating RTLIL representation for module `\_90_shift_shiftx'.
+Generating RTLIL representation for module `\_90_fa'.
+Generating RTLIL representation for module `\_90_lcu_brent_kung'.
+Generating RTLIL representation for module `\_90_alu'.
+Generating RTLIL representation for module `\_90_macc'.
+Generating RTLIL representation for module `\_90_alumacc'.
+Generating RTLIL representation for module `$__div_mod_u'.
+Generating RTLIL representation for module `$__div_mod_trunc'.
+Generating RTLIL representation for module `\_90_div'.
+Generating RTLIL representation for module `\_90_mod'.
+Generating RTLIL representation for module `$__div_mod_floor'.
+Generating RTLIL representation for module `\_90_divfloor'.
+Generating RTLIL representation for module `\_90_modfloor'.
+Generating RTLIL representation for module `\_90_pow'.
+Generating RTLIL representation for module `\_90_pmux'.
+Generating RTLIL representation for module `\_90_demux'.
+Generating RTLIL representation for module `\_90_lut'.
+Generating RTLIL representation for module `$connect'.
+Generating RTLIL representation for module `$input_port'.
+Successfully finished Verilog frontend.
+
+115.2. Continuing TECHMAP pass.
+Using extmapper simplemap for cells of type $reduce_or.
+Using extmapper simplemap for cells of type $not.
+Using template $paramod$a1665ef28c749ebcdbe9aecd466e644647b56463\_90_alu for cells of type $alu.
+Using template $paramod$3ef7d3dd227da7627a99c5e5a6a4deb817573e39\_90_alu for cells of type $alu.
+Using template $paramod$a8151eed7df109f18d5adf1169b40bb7b9e884a8\_90_alu for cells of type $alu.
+Using template $paramod$2af30114e9bd4ccb04dad757b3f0a8f6bf0615b0\_90_alu for cells of type $alu.
+Using template $paramod$175e67c02b86e96b1288b9dc100122520d7240d8\_90_alu for cells of type $alu.
+Using template $paramod$a1bc51c02ce12ac21eb18988e83292af48ed7d72\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $or.
+Using extmapper simplemap for cells of type $reduce_and.
+Using template $paramod$fc972a7a46956c1788f3cb5257b53c8f1df2d0cc\_90_alu for cells of type $alu.
+Using template $paramod$8742280fdebca84e1c87f2a86ed84f62d558f4cc\_90_alu for cells of type $alu.
+Using template $paramod$b8c0a997bce700f23568a5ada79cc6781d1f5ca0\_90_alu for cells of type $alu.
+Using extmapper simplemap for cells of type $sdffe.
+Using extmapper simplemap for cells of type $sdff.
+Using extmapper simplemap for cells of type $reduce_bool.
+Using extmapper simplemap for cells of type $ne.
+Using extmapper simplemap for cells of type $and.
+Using extmapper simplemap for cells of type $logic_not.
+Using extmapper simplemap for cells of type $eq.
+Using extmapper simplemap for cells of type $dff.
+Using extmapper simplemap for cells of type $logic_and.
+Using extmapper simplemap for cells of type $logic_or.
+Using extmapper simplemap for cells of type $mux.
+Using template $paramod$57f63e8a3282e053be0430389b09fa050ac7dca0\_90_pmux for cells of type $pmux.
+Using template $paramod$0d149ffe75563ef6fcc1a3dddc59d00af28651a7\_90_pmux for cells of type $pmux.
+Using extmapper simplemap for cells of type $pos.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000100 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000100 for cells of type $lcu.
+Using extmapper simplemap for cells of type $xor.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000001 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000001 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000001000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000001000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000010000 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000010000 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000011010 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000011010 for cells of type $lcu.
+Using template $paramod\_90_fa\WIDTH=32'00000000000000000000000000000011 for cells of type $fa.
+Using template $paramod\_90_lcu_brent_kung\WIDTH=32'00000000000000000000000000000011 for cells of type $lcu.
+No more expansions possible.
+<suppressed ~1891 debug messages>
+
+116. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+<suppressed ~993 debug messages>
+
+117. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 1251 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 1136 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 1131 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 1130 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+<suppressed ~363 debug messages>
+Removed a total of 121 cells.
+
+118. Executing OPT_DFF pass (perform DFF optimizations).
+
+119. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 61 unused cells and 851 unused wires.
+<suppressed ~62 debug messages>
+
+120. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+121. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 1069 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+122. Executing OPT_DFF pass (perform DFF optimizations).
+Adding SRST signal on $auto$ff.cc:337:slice$1742 ($_SDFF_PP0_) from module boot_loader (D = $procmux$185.Y_B [2], Q = \state [2], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1741 ($_SDFF_PP0_) from module boot_loader (D = $procmux$185.Y_B [1], Q = \state [1], rval = 1'0).
+Adding SRST signal on $auto$ff.cc:337:slice$1740 ($_SDFF_PP0_) from module boot_loader (D = $procmux$185.Y_B [0], Q = \state [0], rval = 1'0).
+
+123. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 3 unused cells and 4 unused wires.
+<suppressed ~4 debug messages>
+
+124. Rerunning OPT passes (Removed registers in this run.)
+
+125. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+126. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 1072 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 1070 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 1068 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+<suppressed ~12 debug messages>
+Removed a total of 4 cells.
+
+127. Executing OPT_DFF pass (perform DFF optimizations).
+
+128. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 0 unused cells and 4 unused wires.
+<suppressed ~1 debug messages>
+
+129. Executing ABC pass (technology mapping using ABC).
+
+129.1. Extracting gate netlist of module `\boot_loader' to `<abc-temp-dir>/input.blif'..
+
+129.1.1. Executed ABC.
+Extracted 879 gates and 1013 wires to a netlist network with 132 inputs and 160 outputs.
+Running ABC script: <abc-temp-dir>/abc.script
+ABC: ======== ABC command line "source <abc-temp-dir>/abc.script"
+ABC: + read_blif <abc-temp-dir>/input.blif 
+ABC: + read_library /tmp/yosys-abc-risxah/stdcells.genlib 
+ABC: + strash 
+ABC: + dretime 
+ABC: + map 
+ABC: + write_blif <abc-temp-dir>/output.blif 
+
+129.1.2. Re-integrating ABC results.
+ABC RESULTS:               AND cells:       75
+ABC RESULTS:            ANDNOT cells:      229
+ABC RESULTS:               MUX cells:        5
+ABC RESULTS:              NAND cells:       42
+ABC RESULTS:               NOR cells:       43
+ABC RESULTS:               NOT cells:       32
+ABC RESULTS:                OR cells:      171
+ABC RESULTS:             ORNOT cells:       23
+ABC RESULTS:              XNOR cells:       16
+ABC RESULTS:               XOR cells:       87
+ABC RESULTS:        internal signals:      721
+ABC RESULTS:           input signals:      132
+ABC RESULTS:          output signals:      160
+Removing temp directory.
+Removing global temp directory.
+
+130. Executing OPT pass (performing simple optimizations).
+
+130.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+<suppressed ~1 debug messages>
+
+130.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 912 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Computing hashes of 899 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+<suppressed ~39 debug messages>
+Removed a total of 13 cells.
+
+130.3. Executing OPT_DFF pass (perform DFF optimizations).
+
+130.4. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 0 unused cells and 564 unused wires.
+<suppressed ~1 debug messages>
+
+130.5. Finished fast OPT passes.
+
+131. Executing HIERARCHY pass (managing design hierarchy).
+
+131.1. Analyzing design hierarchy..
+Top module:  \boot_loader
+
+131.2. Analyzing design hierarchy..
+Top module:  \boot_loader
+Removed 0 unused modules.
+
+132. Executing CHECK pass (checking for obvious problems).
+Checking module boot_loader...
+Found and reported 0 problems.
+
+133. Printing statistics.
+
+=== boot_loader ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      707 wires
+      995 wire bits
+       39 public wires
+      255 public wire bits
+       11 ports
+       53 port bits
+      899 cells
+      229   $_ANDNOT_
+       75   $_AND_
+        4   $_DFF_P_
+        5   $_MUX_
+       42   $_NAND_
+       32   $_NOR_
+       32   $_NOT_
+       23   $_ORNOT_
+      169   $_OR_
+      147   $_SDFFE_PP0P_
+       34   $_SDFF_PP0_
+        3   $_SDFF_PP1_
+       16   $_XNOR_
+       87   $_XOR_
+        1   $scopeinfo
+
+134. Executing OPT pass (performing simple optimizations).
+
+134.1. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+134.2. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 899 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+134.3. Executing OPT_MUXTREE pass (detect dead branches in mux trees).
+Running muxtree optimizer on module \boot_loader..
+  Creating internal representation of mux trees.
+  No muxes found in this module.
+Removed 0 multiplexer ports.
+
+134.4. Executing OPT_REDUCE pass (consolidate $*mux and $reduce_* inputs).
+  Optimizing cells in module \boot_loader.
+Performed a total of 0 changes.
+
+134.5. Executing OPT_MERGE pass (detect identical cells).
+Finding identical cells in module `\boot_loader'.
+Computing hashes of 899 cells of `\boot_loader'.
+Finding duplicate cells in `\boot_loader'.
+Removed a total of 0 cells.
+
+134.6. Executing OPT_DFF pass (perform DFF optimizations).
+
+134.7. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+
+134.8. Executing OPT_EXPR pass (perform const folding).
+Optimizing module boot_loader.
+
+134.9. Finished fast OPT passes. (There is nothing left to do.)
+
+135. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 1 unused cells and 10 unused wires.
+<suppressed ~11 debug messages>
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/runs/glui-20261129-145839/tmp/c488654a1ecc458e932abdd5c7bd7637.lib ",
+   "modules": {
+      "\\boot_loader": {
+         "num_wires":         697,
+         "num_wire_bits":     933,
+         "num_pub_wires":     29,
+         "num_pub_wire_bits": 193,
+         "num_ports":         11,
+         "num_port_bits":     53,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         898,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 229,
+            "$_AND_": 75,
+            "$_DFF_P_": 4,
+            "$_MUX_": 5,
+            "$_NAND_": 42,
+            "$_NOR_": 32,
+            "$_NOT_": 32,
+            "$_ORNOT_": 23,
+            "$_OR_": 169,
+            "$_SDFFE_PP0P_": 147,
+            "$_SDFF_PP0_": 34,
+            "$_SDFF_PP1_": 3,
+            "$_XNOR_": 16,
+            "$_XOR_": 87
+         }
+      }
+   },
+      "design": {
+         "num_wires":         697,
+         "num_wire_bits":     933,
+         "num_pub_wires":     29,
+         "num_pub_wire_bits": 193,
+         "num_ports":         11,
+         "num_port_bits":     53,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         898,
+         "num_submodules":       0,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 229,
+            "$_AND_": 75,
+            "$_DFF_P_": 4,
+            "$_MUX_": 5,
+            "$_NAND_": 42,
+            "$_NOR_": 32,
+            "$_NOT_": 32,
+            "$_ORNOT_": 23,
+            "$_OR_": 169,
+            "$_SDFFE_PP0P_": 147,
+            "$_SDFF_PP0_": 34,
+            "$_SDFF_PP1_": 3,
+            "$_XNOR_": 16,
+            "$_XOR_": 87
+         }
+      }
+}
+
+136. Printing statistics.
+
+=== boot_loader ===
+
+        +----------Local Count, excluding submodules.
+        | 
+      697 wires
+      933 wire bits
+       29 public wires
+      193 public wire bits
+       11 ports
+       53 port bits
+      898 cells
+      229   $_ANDNOT_
+       75   $_AND_
+        4   $_DFF_P_
+        5   $_MUX_
+       42   $_NAND_
+       32   $_NOR_
+       32   $_NOT_
+       23   $_ORNOT_
+      169   $_OR_
+      147   $_SDFFE_PP0P_
+       34   $_SDFF_PP0_
+        3   $_SDFF_PP1_
+       16   $_XNOR_
+       87   $_XOR_
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_DFF_P_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_SDFFE_PP0P_ is unknown!
+   Area for cell type $_SDFF_PP0_ is unknown!
+   Area for cell type $_SDFF_PP1_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+
+[INFO] Applying tri-state buffer mapping from '/home/lanex/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v'…
+
+137. Executing TECHMAP pass (map to technology primitives).
+
+137.1. Executing Verilog-2005 frontend: /home/lanex/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v
+Parsing Verilog input from `/home/lanex/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/tribuff_map.v' to AST representation.
+Generating RTLIL representation for module `$_TBUF_'.
+Successfully finished Verilog frontend.
+
+137.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~3 debug messages>
+
+138. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+[INFO] Applying latch mapping from '/home/lanex/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v'…
+
+139. Executing TECHMAP pass (map to technology primitives).
+
+139.1. Executing Verilog-2005 frontend: /home/lanex/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v
+Parsing Verilog input from `/home/lanex/.ciel/ciel/sky130/versions/8afc8346a57fe1ab7934ba5a6056ea8b43078e71/sky130A/libs.tech/openlane/sky130_fd_sc_hd/latch_map.v' to AST representation.
+Generating RTLIL representation for module `$_DLATCH_P_'.
+Generating RTLIL representation for module `$_DLATCH_N_'.
+Successfully finished Verilog frontend.
+
+139.2. Continuing TECHMAP pass.
+No more expansions possible.
+<suppressed ~4 debug messages>
+
+140. Executing SIMPLEMAP pass (map simple cells to gate primitives).
+
+141. Executing DFFLIBMAP pass (mapping DFF cells to sequential cells from liberty file).
+  cell sky130_fd_sc_hd__dfxtp_2 (noninv, pins=3, area=21.27) is a direct match for cell type $_DFF_P_.
+  cell sky130_fd_sc_hd__dfrtp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN0_.
+  cell sky130_fd_sc_hd__dfstp_2 (noninv, pins=4, area=26.28) is a direct match for cell type $_DFF_PN1_.
+  cell sky130_fd_sc_hd__dfbbn_2 (noninv, pins=6, area=35.03) is a direct match for cell type $_DFFSR_NNN_.
+  final dff cell mappings:
+    unmapped dff cell: $_DFF_N_
+    \sky130_fd_sc_hd__dfxtp_2 _DFF_P_ (.CLK( C), .D( D), .Q( Q));
+    unmapped dff cell: $_DFF_NN0_
+    unmapped dff cell: $_DFF_NN1_
+    unmapped dff cell: $_DFF_NP0_
+    unmapped dff cell: $_DFF_NP1_
+    \sky130_fd_sc_hd__dfrtp_2 _DFF_PN0_ (.CLK( C), .D( D), .Q( Q), .RESET_B( R));
+    \sky130_fd_sc_hd__dfstp_2 _DFF_PN1_ (.CLK( C), .D( D), .Q( Q), .SET_B( R));
+    unmapped dff cell: $_DFF_PP0_
+    unmapped dff cell: $_DFF_PP1_
+    unmapped dff cell: $_DFFE_NN_
+    unmapped dff cell: $_DFFE_NP_
+    unmapped dff cell: $_DFFE_PN_
+    unmapped dff cell: $_DFFE_PP_
+    \sky130_fd_sc_hd__dfbbn_2 _DFFSR_NNN_ (.CLK_N( C), .D( D), .Q( Q), .Q_N(~Q), .RESET_B( R), .SET_B( S));
+    unmapped dff cell: $_DFFSR_NNP_
+    unmapped dff cell: $_DFFSR_NPN_
+    unmapped dff cell: $_DFFSR_NPP_
+    unmapped dff cell: $_DFFSR_PNN_
+    unmapped dff cell: $_DFFSR_PNP_
+    unmapped dff cell: $_DFFSR_PPN_
+    unmapped dff cell: $_DFFSR_PPP_
+
+141.1. Executing DFFLEGALIZE pass (convert FFs to types supported by the target).
+Mapping DFF cells in module `\boot_loader':
+  mapped 188 $_DFF_P_ cells to \sky130_fd_sc_hd__dfxtp_2 cells.
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/runs/glui-20261129-145839/tmp/c488654a1ecc458e932abdd5c7bd7637.lib ",
+   "modules": {
+      "\\boot_loader": {
+         "num_wires":         1028,
+         "num_wire_bits":     1264,
+         "num_pub_wires":     29,
+         "num_pub_wire_bits": 193,
+         "num_ports":         11,
+         "num_port_bits":     53,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1229,
+         "num_submodules":       0,
+         "area":              3998.835200,
+         "sequential_area":    3998.835200,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 229,
+            "$_AND_": 75,
+            "$_MUX_": 336,
+            "$_NAND_": 42,
+            "$_NOR_": 32,
+            "$_NOT_": 32,
+            "$_ORNOT_": 23,
+            "$_OR_": 169,
+            "$_XNOR_": 16,
+            "$_XOR_": 87,
+            "sky130_fd_sc_hd__dfxtp_2": 188
+         }
+      }
+   },
+      "design": {
+         "num_wires":         1028,
+         "num_wire_bits":     1264,
+         "num_pub_wires":     29,
+         "num_pub_wire_bits": 193,
+         "num_ports":         11,
+         "num_port_bits":     53,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         1229,
+         "num_submodules":       0,
+         "area":              3998.835200,
+         "sequential_area":    3998.835200,
+         "num_cells_by_type": {
+            "$_ANDNOT_": 229,
+            "$_AND_": 75,
+            "$_MUX_": 336,
+            "$_NAND_": 42,
+            "$_NOR_": 32,
+            "$_NOT_": 32,
+            "$_ORNOT_": 23,
+            "$_OR_": 169,
+            "$_XNOR_": 16,
+            "$_XOR_": 87,
+            "sky130_fd_sc_hd__dfxtp_2": 188
+         }
+      }
+}
+
+142. Printing statistics.
+
+=== boot_loader ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+     1028        - wires
+     1264        - wire bits
+       29        - public wires
+      193        - public wire bits
+       11        - ports
+       53        - port bits
+     1229    4E+03 cells
+      229        -   $_ANDNOT_
+       75        -   $_AND_
+      336        -   $_MUX_
+       42        -   $_NAND_
+       32        -   $_NOR_
+       32        -   $_NOT_
+       23        -   $_ORNOT_
+      169        -   $_OR_
+       16        -   $_XNOR_
+       87        -   $_XOR_
+      188    4E+03   sky130_fd_sc_hd__dfxtp_2
+
+   Area for cell type $_ANDNOT_ is unknown!
+   Area for cell type $_AND_ is unknown!
+   Area for cell type $_MUX_ is unknown!
+   Area for cell type $_NAND_ is unknown!
+   Area for cell type $_NOR_ is unknown!
+   Area for cell type $_NOT_ is unknown!
+   Area for cell type $_ORNOT_ is unknown!
+   Area for cell type $_OR_ is unknown!
+   Area for cell type $_XNOR_ is unknown!
+   Area for cell type $_XOR_ is unknown!
+
+   Chip area for module '\boot_loader': 3998.835200
+     of which used for sequential elements: 3998.835200 (100.00%)
+
+[INFO] Using generated ABC script '/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/runs/glui-20261129-145839/06-yosys-synthesis/AREA_0.abc'…
+
+143. Executing ABC pass (technology mapping using ABC).
+
+143.1. Extracting gate netlist of module `\boot_loader' to `/tmp/yosys-abc-2D7TPb/input.blif'..
+
+143.1.1. Executed ABC.
+Extracted 1041 gates and 1233 wires to a netlist network with 190 inputs and 189 outputs.
+Running ABC script: /tmp/yosys-abc-2D7TPb/abc.script
+ABC: ======== ABC command line "source /tmp/yosys-abc-2D7TPb/abc.script"
+ABC: + read_blif /tmp/yosys-abc-2D7TPb/input.blif 
+ABC: + read_lib -w /mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/runs/glui-20261129-145839/tmp/c488654a1ecc458e932abdd5c7bd7637.lib 
+ABC: Parsing finished successfully.  Parsing time =     0.26 sec
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfbbn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfrtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfsbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfstp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxbp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dfxtp_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_1".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_2".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtn_4".
+ABC: Scl_LibertyReadGenlib() skipped sequential cell "sky130_fd_sc_hd__dlxtp_1".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_2".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_4".
+ABC: Scl_LibertyReadGenlib() skipped three-state cell "sky130_fd_sc_hd__ebufn_8".
+ABC: Library "sky130_fd_sc_hd__tt_025C_1v80" from "/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/runs/glui-20261129-145839/tmp/c488654a1ecc458e932abdd5c7bd7637.lib" has 175 cells (17 skipped: 14 seq; 3 tri-state; 0 no func; 0 dont_use; 0 with 2 outputs; 0 with 3+ outputs).  Time =     0.32 sec
+ABC: Memory =    9.54 MB. Time =     0.32 sec
+ABC: Warning: Detected 2 multi-output cells (for example, "sky130_fd_sc_hd__fa_1").
+ABC: + read_constr -v /mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/runs/glui-20261129-145839/06-yosys-synthesis/synthesis.abc.sdc 
+ABC: Setting driving cell to be "sky130_fd_sc_hd__inv_2/Y".
+ABC: Setting output load to be 33.442001.
+ABC: + source /mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/runs/glui-20261129-145839/06-yosys-synthesis/AREA_0.abc 
+ABC: Error: The network is combinational.
+ABC: Cannot find the default PI driving cell (sky130_fd_sc_hd__inv_2/Y) in the library.
+ABC: WireLoad = "none"  Gates =    629 (  2.1 %)   Cap = 14.0 ff (  1.6 %)   Area =     5455.23 ( 94.0 %)   Delay =  4503.03 ps  (  7.0 %)               
+ABC: Path  0 --     101 : 0    3 pi                        A =   0.00  Df =   0.0   -0.0 ps  S =   0.0 ps  Cin =  0.0 ff  Cout =   8.6 ff  Cmax =   0.0 ff  G =    0  
+ABC: Path  1 --     718 : 4    5 sky130_fd_sc_hd__or4_2    A =   8.76  Df = 709.6 -581.0 ps  S = 142.7 ps  Cin =  1.5 ff  Cout =  13.9 ff  Cmax = 310.4 ff  G =  868  
+ABC: Path  2 --     720 : 4    6 sky130_fd_sc_hd__or4_2    A =   8.76  Df =1354.8-1057.0 ps  S = 155.7 ps  Cin =  1.5 ff  Cout =  18.4 ff  Cmax = 310.4 ff  G = 1171  
+ABC: Path  3 --     956 : 4    2 sky130_fd_sc_hd__or4_2    A =   8.76  Df =1940.5-1509.1 ps  S = 113.4 ps  Cin =  1.5 ff  Cout =   6.1 ff  Cmax = 310.4 ff  G =  388  
+ABC: Path  4 --     957 : 2    4 sky130_fd_sc_hd__or2_2    A =   6.26  Df =2284.5-1707.0 ps  S =  96.3 ps  Cin =  1.5 ff  Cout =  16.7 ff  Cmax = 299.4 ff  G = 1098  
+ABC: Path  5 --     965 : 2    2 sky130_fd_sc_hd__and2_2   A =   7.51  Df =2479.8 -312.0 ps  S =  58.2 ps  Cin =  1.5 ff  Cout =   7.2 ff  Cmax = 303.0 ff  G =  467  
+ABC: Path  6 --    1001 : 5    1 sky130_fd_sc_hd__a2111o_2 A =  12.51  Df =2920.6 -314.7 ps  S =  54.1 ps  Cin =  2.4 ff  Cout =   1.4 ff  Cmax = 324.1 ff  G =   55  
+ABC: Path  7 --    1002 : 4    1 sky130_fd_sc_hd__or4_2    A =   8.76  Df =3437.7 -269.0 ps  S =  90.5 ps  Cin =  1.5 ff  Cout =   1.5 ff  Cmax = 310.4 ff  G =   95  
+ABC: Path  8 --    1007 : 4    1 sky130_fd_sc_hd__or4_2    A =   8.76  Df =4118.5 -493.3 ps  S = 109.0 ps  Cin =  1.5 ff  Cout =   5.1 ff  Cmax = 310.4 ff  G =  322  
+ABC: Path  9 --    1008 : 3    1 sky130_fd_sc_hd__a21oi_2  A =   8.76  Df =4503.0 -755.3 ps  S = 418.0 ps  Cin =  4.6 ff  Cout =  33.4 ff  Cmax = 128.2 ff  G =  733  
+ABC: Start-point = pi100 (\N [3]).  End-point = po188 ($auto$rtlil.cc:3583:MuxGate$5501).
+ABC: netlist                       : i/o =  190/  189  lat =    0  nd =   629  edge =   1813  area =5456.38  delay =10.00  lev = 10
+ABC: + write_blif /tmp/yosys-abc-2D7TPb/output.blif 
+
+143.1.2. Re-integrating ABC results.
+ABC RESULTS:   sky130_fd_sc_hd__a2111o_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a211o_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a211oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a21bo_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a21o_2 cells:       38
+ABC RESULTS:   sky130_fd_sc_hd__a21oi_2 cells:       32
+ABC RESULTS:   sky130_fd_sc_hd__a22o_2 cells:       41
+ABC RESULTS:   sky130_fd_sc_hd__a311oi_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__a31o_2 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__a31oi_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__a32o_2 cells:       10
+ABC RESULTS:   sky130_fd_sc_hd__a41o_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and2_2 cells:       80
+ABC RESULTS:   sky130_fd_sc_hd__and2b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__and3_2 cells:       22
+ABC RESULTS:   sky130_fd_sc_hd__and3b_2 cells:       11
+ABC RESULTS:   sky130_fd_sc_hd__and4_2 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__and4b_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__and4bb_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__inv_2 cells:       13
+ABC RESULTS:   sky130_fd_sc_hd__mux2_1 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__nand2_2 cells:       76
+ABC RESULTS:   sky130_fd_sc_hd__nand2b_2 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__nand3_2 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__nand4_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor2_2 cells:       46
+ABC RESULTS:   sky130_fd_sc_hd__nor3_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__nor4b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o211a_2 cells:       58
+ABC RESULTS:   sky130_fd_sc_hd__o21a_2 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__o21ai_2 cells:       20
+ABC RESULTS:   sky130_fd_sc_hd__o21ba_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o221a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o221ai_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o22a_2 cells:        4
+ABC RESULTS:   sky130_fd_sc_hd__o2bb2a_2 cells:        6
+ABC RESULTS:   sky130_fd_sc_hd__o311a_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__o31a_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__o31ai_2 cells:        3
+ABC RESULTS:   sky130_fd_sc_hd__or2_2 cells:       18
+ABC RESULTS:   sky130_fd_sc_hd__or3_2 cells:        9
+ABC RESULTS:   sky130_fd_sc_hd__or3b_2 cells:        1
+ABC RESULTS:   sky130_fd_sc_hd__or4_2 cells:       16
+ABC RESULTS:   sky130_fd_sc_hd__or4b_2 cells:        2
+ABC RESULTS:   sky130_fd_sc_hd__xnor2_2 cells:       12
+ABC RESULTS:   sky130_fd_sc_hd__xor2_2 cells:       10
+ABC RESULTS:        internal signals:      854
+ABC RESULTS:           input signals:      190
+ABC RESULTS:          output signals:      189
+Removing temp directory.
+Removing global temp directory.
+
+144. Executing SETUNDEF pass (replace undef values with defined constants).
+
+145. Executing HILOMAP pass (mapping to constant drivers).
+
+146. Executing SPLITNETS pass (splitting up multi-bit signals).
+
+147. Executing OPT_CLEAN pass (remove unused cells and wires).
+Finding unused cells or wires in module \boot_loader..
+Removed 0 unused cells and 1262 unused wires.
+<suppressed ~1 debug messages>
+
+148. Executing INSBUF pass (insert buffer cells for connected wires).
+
+149. Executing CHECK pass (checking for obvious problems).
+Checking module boot_loader...
+Found and reported 0 problems.
+{
+   "creator": "Yosys 0.62 (git sha1 7326bb7d6641500ecb285c291a54a662cb1e76cf, clang++ 21.1.2 -fPIC -O3)",
+   "invocation": "stat -json -liberty /mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/runs/glui-20261129-145839/tmp/c488654a1ecc458e932abdd5c7bd7637.lib ",
+   "modules": {
+      "\\boot_loader": {
+         "num_wires":         779,
+         "num_wire_bits":     821,
+         "num_pub_wires":     151,
+         "num_pub_wire_bits": 193,
+         "num_ports":         11,
+         "num_port_bits":     53,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         817,
+         "num_submodules":       0,
+         "area":              9454.067200,
+         "sequential_area":    3998.835200,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a2111o_2": 1,
+            "sky130_fd_sc_hd__a211o_2": 1,
+            "sky130_fd_sc_hd__a211oi_2": 1,
+            "sky130_fd_sc_hd__a21bo_2": 2,
+            "sky130_fd_sc_hd__a21o_2": 38,
+            "sky130_fd_sc_hd__a21oi_2": 32,
+            "sky130_fd_sc_hd__a22o_2": 41,
+            "sky130_fd_sc_hd__a311oi_2": 2,
+            "sky130_fd_sc_hd__a31o_2": 12,
+            "sky130_fd_sc_hd__a31oi_2": 1,
+            "sky130_fd_sc_hd__a32o_2": 10,
+            "sky130_fd_sc_hd__a41o_2": 2,
+            "sky130_fd_sc_hd__and2_2": 80,
+            "sky130_fd_sc_hd__and2b_2": 1,
+            "sky130_fd_sc_hd__and3_2": 22,
+            "sky130_fd_sc_hd__and3b_2": 11,
+            "sky130_fd_sc_hd__and4_2": 13,
+            "sky130_fd_sc_hd__and4b_2": 2,
+            "sky130_fd_sc_hd__and4bb_2": 1,
+            "sky130_fd_sc_hd__dfxtp_2": 188,
+            "sky130_fd_sc_hd__inv_2": 13,
+            "sky130_fd_sc_hd__mux2_1": 16,
+            "sky130_fd_sc_hd__nand2_2": 76,
+            "sky130_fd_sc_hd__nand2b_2": 9,
+            "sky130_fd_sc_hd__nand3_2": 9,
+            "sky130_fd_sc_hd__nand4_2": 1,
+            "sky130_fd_sc_hd__nor2_2": 46,
+            "sky130_fd_sc_hd__nor3_2": 1,
+            "sky130_fd_sc_hd__nor4b_2": 1,
+            "sky130_fd_sc_hd__o211a_2": 58,
+            "sky130_fd_sc_hd__o21a_2": 18,
+            "sky130_fd_sc_hd__o21ai_2": 20,
+            "sky130_fd_sc_hd__o21ba_2": 1,
+            "sky130_fd_sc_hd__o221a_2": 2,
+            "sky130_fd_sc_hd__o221ai_2": 1,
+            "sky130_fd_sc_hd__o22a_2": 4,
+            "sky130_fd_sc_hd__o2bb2a_2": 6,
+            "sky130_fd_sc_hd__o311a_2": 2,
+            "sky130_fd_sc_hd__o31a_2": 1,
+            "sky130_fd_sc_hd__o31ai_2": 3,
+            "sky130_fd_sc_hd__or2_2": 18,
+            "sky130_fd_sc_hd__or3_2": 9,
+            "sky130_fd_sc_hd__or3b_2": 1,
+            "sky130_fd_sc_hd__or4_2": 16,
+            "sky130_fd_sc_hd__or4b_2": 2,
+            "sky130_fd_sc_hd__xnor2_2": 12,
+            "sky130_fd_sc_hd__xor2_2": 10
+         }
+      }
+   },
+      "design": {
+         "num_wires":         779,
+         "num_wire_bits":     821,
+         "num_pub_wires":     151,
+         "num_pub_wire_bits": 193,
+         "num_ports":         11,
+         "num_port_bits":     53,
+         "num_memories":      0,
+         "num_memory_bits":   0,
+         "num_processes":     0,
+         "num_cells":         817,
+         "num_submodules":       0,
+         "area":              9454.067200,
+         "sequential_area":    3998.835200,
+         "num_cells_by_type": {
+            "sky130_fd_sc_hd__a2111o_2": 1,
+            "sky130_fd_sc_hd__a211o_2": 1,
+            "sky130_fd_sc_hd__a211oi_2": 1,
+            "sky130_fd_sc_hd__a21bo_2": 2,
+            "sky130_fd_sc_hd__a21o_2": 38,
+            "sky130_fd_sc_hd__a21oi_2": 32,
+            "sky130_fd_sc_hd__a22o_2": 41,
+            "sky130_fd_sc_hd__a311oi_2": 2,
+            "sky130_fd_sc_hd__a31o_2": 12,
+            "sky130_fd_sc_hd__a31oi_2": 1,
+            "sky130_fd_sc_hd__a32o_2": 10,
+            "sky130_fd_sc_hd__a41o_2": 2,
+            "sky130_fd_sc_hd__and2_2": 80,
+            "sky130_fd_sc_hd__and2b_2": 1,
+            "sky130_fd_sc_hd__and3_2": 22,
+            "sky130_fd_sc_hd__and3b_2": 11,
+            "sky130_fd_sc_hd__and4_2": 13,
+            "sky130_fd_sc_hd__and4b_2": 2,
+            "sky130_fd_sc_hd__and4bb_2": 1,
+            "sky130_fd_sc_hd__dfxtp_2": 188,
+            "sky130_fd_sc_hd__inv_2": 13,
+            "sky130_fd_sc_hd__mux2_1": 16,
+            "sky130_fd_sc_hd__nand2_2": 76,
+            "sky130_fd_sc_hd__nand2b_2": 9,
+            "sky130_fd_sc_hd__nand3_2": 9,
+            "sky130_fd_sc_hd__nand4_2": 1,
+            "sky130_fd_sc_hd__nor2_2": 46,
+            "sky130_fd_sc_hd__nor3_2": 1,
+            "sky130_fd_sc_hd__nor4b_2": 1,
+            "sky130_fd_sc_hd__o211a_2": 58,
+            "sky130_fd_sc_hd__o21a_2": 18,
+            "sky130_fd_sc_hd__o21ai_2": 20,
+            "sky130_fd_sc_hd__o21ba_2": 1,
+            "sky130_fd_sc_hd__o221a_2": 2,
+            "sky130_fd_sc_hd__o221ai_2": 1,
+            "sky130_fd_sc_hd__o22a_2": 4,
+            "sky130_fd_sc_hd__o2bb2a_2": 6,
+            "sky130_fd_sc_hd__o311a_2": 2,
+            "sky130_fd_sc_hd__o31a_2": 1,
+            "sky130_fd_sc_hd__o31ai_2": 3,
+            "sky130_fd_sc_hd__or2_2": 18,
+            "sky130_fd_sc_hd__or3_2": 9,
+            "sky130_fd_sc_hd__or3b_2": 1,
+            "sky130_fd_sc_hd__or4_2": 16,
+            "sky130_fd_sc_hd__or4b_2": 2,
+            "sky130_fd_sc_hd__xnor2_2": 12,
+            "sky130_fd_sc_hd__xor2_2": 10
+         }
+      }
+}
+
+150. Printing statistics.
+
+=== boot_loader ===
+
+        +----------Local Count, excluding submodules.
+        |        +-Local Area, excluding submodules.
+        |        | 
+      779        - wires
+      821        - wire bits
+      151        - public wires
+      193        - public wire bits
+       11        - ports
+       53        - port bits
+      817 9.45E+03 cells
+        1   12.512   sky130_fd_sc_hd__a2111o_2
+        1    10.01   sky130_fd_sc_hd__a211o_2
+        1   12.512   sky130_fd_sc_hd__a211oi_2
+        2   20.019   sky130_fd_sc_hd__a21bo_2
+       38  332.819   sky130_fd_sc_hd__a21o_2
+       32  280.269   sky130_fd_sc_hd__a21oi_2
+       41  410.394   sky130_fd_sc_hd__a22o_2
+        2   30.029   sky130_fd_sc_hd__a311oi_2
+       12  105.101   sky130_fd_sc_hd__a31o_2
+        1   12.512   sky130_fd_sc_hd__a31oi_2
+       10  112.608   sky130_fd_sc_hd__a32o_2
+        2   22.522   sky130_fd_sc_hd__a41o_2
+       80  600.576   sky130_fd_sc_hd__and2_2
+        1    8.758   sky130_fd_sc_hd__and2b_2
+       22  165.158   sky130_fd_sc_hd__and3_2
+       11  110.106   sky130_fd_sc_hd__and3b_2
+       13  130.125   sky130_fd_sc_hd__and4_2
+        2   22.522   sky130_fd_sc_hd__and4b_2
+        1   12.512   sky130_fd_sc_hd__and4bb_2
+      188    4E+03   sky130_fd_sc_hd__dfxtp_2
+       13   48.797   sky130_fd_sc_hd__inv_2
+       16  180.173   sky130_fd_sc_hd__mux2_1
+       76  475.456   sky130_fd_sc_hd__nand2_2
+        9   78.826   sky130_fd_sc_hd__nand2b_2
+        9   90.086   sky130_fd_sc_hd__nand3_2
+        1   12.512   sky130_fd_sc_hd__nand4_2
+       46  287.776   sky130_fd_sc_hd__nor2_2
+        1    10.01   sky130_fd_sc_hd__nor3_2
+        1   15.014   sky130_fd_sc_hd__nor4b_2
+       58  580.557   sky130_fd_sc_hd__o211a_2
+       18  157.651   sky130_fd_sc_hd__o21a_2
+       20  175.168   sky130_fd_sc_hd__o21ai_2
+        1    10.01   sky130_fd_sc_hd__o21ba_2
+        2   22.522   sky130_fd_sc_hd__o221a_2
+        1   15.014   sky130_fd_sc_hd__o221ai_2
+        4   40.038   sky130_fd_sc_hd__o22a_2
+        6   67.565   sky130_fd_sc_hd__o2bb2a_2
+        2   22.522   sky130_fd_sc_hd__o311a_2
+        1    10.01   sky130_fd_sc_hd__o31a_2
+        3   37.536   sky130_fd_sc_hd__o31ai_2
+       18  112.608   sky130_fd_sc_hd__or2_2
+        9   67.565   sky130_fd_sc_hd__or3_2
+        1    8.758   sky130_fd_sc_hd__or3b_2
+       16  140.134   sky130_fd_sc_hd__or4_2
+        2   20.019   sky130_fd_sc_hd__or4b_2
+       12  195.187   sky130_fd_sc_hd__xnor2_2
+       10  162.656   sky130_fd_sc_hd__xor2_2
+
+   Chip area for module '\boot_loader': 9454.067200
+     of which used for sequential elements: 3998.835200 (42.30%)
+
+151. Executing Verilog backend.
+Dumping module `\boot_loader'.
+
+152. Executing JSON backend.

@@ -1,0 +1,19 @@
+{
+  "run_tag": "glui-20261129-145839",
+  "gui_version": "1.0.0",
+  "librelane_version": "3.0.4",
+  "python_version": "3.12.3",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.39",
+  "machine": "x86_64",
+  "cli_command": {
+    "container": "librelane --pdk-root /home/lanex/.ciel --docker-no-tty --dockerized config.json -p sky130A -s sky130_fd_sc_hd -c DRT_THREADS=12 -c KLAYOUT_DRC_THREADS=8 -c KLAYOUT_XOR_THREADS=8 -c STA_THREADS=5",
+    "local": "librelane --pdk-root /home/lanex/.ciel /mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02/config.json -p sky130A -s sky130_fd_sc_hd -c DRT_THREADS=12 -c KLAYOUT_DRC_THREADS=8 -c KLAYOUT_XOR_THREADS=8 -c STA_THREADS=5",
+    "recommended": "container",
+    "cwd": "/mnt/c/Users/kgowt/LanEx-Projects/ee2102h-g02"
+  },
+  "run_mode": "container",
+  "pdk": "sky130A",
+  "scl": "sky130_fd_sc_hd",
+  "flow": "Classic",
+  "container_image": null
+}
